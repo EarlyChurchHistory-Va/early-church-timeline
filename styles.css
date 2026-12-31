@@ -1,0 +1,148 @@
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background-color: #f4f0e8;
+    color: #26364a;
+}
+
+header {
+    background-color: #192b40;
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+header h1 {
+    font-size: 36px;
+}
+
+header p {
+    max-width: 600px;
+    margin: 15px auto;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+button {
+    background-color: #263d55;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #405b77;
+}
+/* Historical timeline */
+
+#timeline h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+#timeline > p {
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.event-card {
+    background-color: #fffdf8;
+    border: 1px solid #d8d0c2;
+    border-left: 5px solid #263d55;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.event-button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 18px;
+    background-color: transparent;
+    color: #26364a;
+    text-align: left;
+    border: none;
+    cursor: pointer;
+    border-radius: 0;
+}
+
+.event-button:hover {
+    background-color: #f0ece3;
+}
+
+.event-date {
+    font-weight: bold;
+    min-width: 105px;
+    color: #80643d;
+}
+
+.event-title {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    flex: 1;
+}
+
+.event-toggle {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.event-details {
+    padding: 0 20px 20px;
+    line-height: 1.7;
+}
+
+.event-details h4 {
+    margin-bottom: 4px;
+    color: #80643d;
+}
+
+.event-details p {
+    margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+    .event-button {
+        gap: 8px;
+        padding: 14px 10px;
+    }
+
+    .event-date {
+        min-width: 85px;
+        font-size: 13px;
+    }
+
+    .event-title {
+        font-size: 15px;
+    }
+}
+/* Primary source links */
+
+.source-links {
+    margin-top: 10px;
+    padding-left: 22px;
+}
+
+.source-links li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.source-links a {
+    color: #365f83;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.source-links a:hover {
+    color: #80643d;
+}
