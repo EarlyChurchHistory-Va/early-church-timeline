@@ -317,3 +317,25 @@ main {
         width: 200px;
     }
 }
+
+/* ========================================
+   EXPANDED EVENT LAYERING
+======================================== */
+
+/* Keep expanded event cards above ordinary cards */
+
+.event-card.is-expanded {
+    z-index: 1000 !important;
+}
+
+/* Keep expanded descriptions above their event cards */
+
+.event-card.is-expanded .event-details {
+    z-index: 1001;
+}
+
+/* Keep the close button accessible */
+
+.event-close {
+    z-index: 1002;
+}
