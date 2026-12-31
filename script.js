@@ -151,6 +151,7 @@ fetch("./events.json")
 
             eventCard.style.left =
                 item.position + "px";
+                eventCard.style.top = "50%";
 
             eventCard.style.setProperty(
                 "--lane",
@@ -166,6 +167,10 @@ fetch("./events.json")
                 </button>
 
                 <div class="event-details" hidden>
+
+                    <button class="event-close" type="button"
+                        aria-label="Close event details">×</button>
+
                     <p>${event.description}</p>
 
                     <h4>Primary historical source</h4>
@@ -205,7 +210,21 @@ fetch("./events.json")
 
             const toggle =
                 eventCard.querySelector(".event-toggle");
+            
+            const closeButton =
+                eventCard.querySelector(".event-close");
 
+            closeButton.addEventListener("click", function() {
+
+                details.hidden = true;
+
+                button.setAttribute("aria-expanded", "false");
+
+                toggle.textContent = "+";
+
+                eventCard.classList.remove("is-expanded");
+
+            });
             button.addEventListener("click", function() {
 
                 const isExpanded =
