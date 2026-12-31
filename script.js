@@ -236,6 +236,8 @@ fetch("./events.json")
                 );
 
                 details.hidden = isExpanded;
+                
+                eventCard.classList.toggle("is-expanded", !isExpanded);
 
                 toggle.textContent =
                     isExpanded ? "+" : "−";
