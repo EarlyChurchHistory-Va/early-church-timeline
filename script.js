@@ -150,8 +150,9 @@ fetch("./events.json")
             eventCard.dataset.lane = item.lane;
 
             eventCard.style.left =
-                item.position + "px";
-                eventCard.style.top = "50%";
+                (item.position - 120) + "px";
+
+            eventCard.style.top = "50%";
 
             eventCard.style.setProperty(
                 "--lane",
@@ -214,34 +215,54 @@ fetch("./events.json")
             const closeButton =
                 eventCard.querySelector(".event-close");
 
-            closeButton.addEventListener("click", function() {
+            // Close this individual event.
 
-                details.hidden = true;
+closeButton.addEventListener("click", function() {
 
-                button.setAttribute("aria-expanded", "false");
+    details.hidden = true;
 
-                toggle.textContent = "+";
+    button.setAttribute("aria-expanded", "false");
 
-                eventCard.classList.remove("is-expanded");
+    toggle.textContent = "+";
 
-            });
-            button.addEventListener("click", function() {
+    eventCard.classList.remove("is-expanded");
 
-                const isExpanded =
-                    button.getAttribute("aria-expanded") === "true";
+    eventCard.style.zIndex = "1";
 
-                button.setAttribute(
-                    "aria-expanded",
-                    String(!isExpanded)
-                );
+});
 
-                details.hidden = isExpanded;
-                
-                eventCard.classList.toggle("is-expanded", !isExpanded);
+// Open or close this individual event.
 
-                toggle.textContent =
-                    isExpanded ? "+" : "−";
-            });
+button.addEventListener("click", function() {
+
+    const isExpanded =
+        button.getAttribute("aria-expanded") === "true";
+
+    button.setAttribute(
+        "aria-expanded",
+        String(!isExpanded)
+    );
+
+    details.hidden = isExpanded;
+
+    toggle.textContent =
+        isExpanded ? "+" : "−";
+
+    if (!isExpanded) {
+
+        eventCard.classList.add("is-expanded");
+
+        eventCard.style.zIndex = "1000";
+
+    } else {
+
+        eventCard.classList.remove("is-expanded");
+
+        eventCard.style.zIndex = "1";
+
+    }
+
+});
 
             timelineContainer.appendChild(eventCard);
         });
