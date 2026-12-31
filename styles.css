@@ -1,3 +1,12 @@
+
+/* ========================================
+   GENERAL WEBSITE DESIGN
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: Georgia, serif;
@@ -23,24 +32,14 @@ header p {
 }
 
 main {
-    max-width: 900px;
+    max-width: 1200px;
     margin: 50px auto;
     padding: 20px;
 }
 
-button {
-    background-color: #263d55;
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-button:hover {
-    background-color: #405b77;
-}
-/* Historical timeline */
+/* ========================================
+   TIMELINE INTRODUCTION
+======================================== */
 
 #timeline h2 {
     font-size: 28px;
@@ -52,27 +51,84 @@ button:hover {
     margin-bottom: 30px;
 }
 
-.event-card {
-    background-color: #fffdf8;
-    border: 1px solid #d8d0c2;
-    border-left: 5px solid #263d55;
-    border-radius: 6px;
-    margin-bottom: 16px;
-    overflow: hidden;
+/* ========================================
+   HORIZONTAL TIMELINE
+======================================== */
+
+.timeline-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    padding: 20px 0 40px;
 }
 
-.event-button {
+#timelineEvents {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 14px;
-    width: 100%;
-    padding: 18px;
-    background-color: transparent;
+    width: max-content;
+    min-width: 100%;
+    height: 700px;
+    padding: 0 60px;
+}
+
+/* Main horizontal line */
+
+#timelineEvents::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 4px;
+    background-color: #80643d;
+}
+
+/* ========================================
+   INDIVIDUAL EVENT CARDS
+======================================== */
+
+.event-card {
+    position: absolute;
+    width: 240px;
+    height: 0;
+    transform: translateX(-50%);
+}
+
+/* Event marker on timeline */
+
+.event-card::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -50%);
+    width: 18px;
+    height: 18px;
+    background-color: #80643d;
+    border: 3px solid #f4f0e8;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+/* Event button */
+
+.event-button {
+    position: absolute;
+    left: 50%;
+    width: 210px;
+    transform: translateX(-50%);
+    padding: 14px;
+    background-color: #fffdf8;
     color: #26364a;
+    border: 1px solid #d8d0c2;
+    border-top: 4px solid #263d55;
+    border-radius: 6px;
     text-align: left;
-    border: none;
     cursor: pointer;
-    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 3;
 }
 
 .event-button:hover {
@@ -81,24 +137,79 @@ button:hover {
 
 .event-date {
     font-weight: bold;
-    min-width: 105px;
     color: #80643d;
+    font-size: 14px;
 }
 
 .event-title {
     font-family: Georgia, serif;
-    font-size: 17px;
-    flex: 1;
+    font-size: 16px;
+    line-height: 1.4;
 }
 
 .event-toggle {
-    font-size: 24px;
+    align-self: flex-end;
+    font-size: 22px;
     font-weight: bold;
 }
 
+/* Cards above the timeline */
+
+.event-card[data-side="above"] .event-button {
+    bottom: calc(
+        0px + 35px + var(--lane) * 180px
+    );
+}
+
+/* Cards below the timeline */
+
+.event-card[data-side="below"] .event-button {
+    top: calc(
+        35px + var(--lane) * 180px
+    );
+}
+
+/* Connecting lines */
+
+.event-card[data-side="above"]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    height: calc(35px + var(--lane) * 180px);
+    width: 2px;
+    background-color: #80643d;
+}
+
+.event-card[data-side="below"]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: calc(35px + var(--lane) * 180px);
+    width: 2px;
+    background-color: #80643d;
+}
+
+/* ========================================
+   EXPANDED EVENT DETAILS
+======================================== */
+
 .event-details {
-    padding: 0 20px 20px;
-    line-height: 1.7;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 230px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 15px;
+    background-color: #fffdf8;
+    border: 1px solid #d8d0c2;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    z-index: 5;
+    line-height: 1.6;
 }
 
 .event-details h4 {
@@ -110,22 +221,9 @@ button:hover {
     margin-top: 4px;
 }
 
-@media (max-width: 600px) {
-    .event-button {
-        gap: 8px;
-        padding: 14px 10px;
-    }
-
-    .event-date {
-        min-width: 85px;
-        font-size: 13px;
-    }
-
-    .event-title {
-        font-size: 15px;
-    }
-}
-/* Primary source links */
+/* ========================================
+   PRIMARY SOURCE LINKS
+======================================== */
 
 .source-links {
     margin-top: 10px;
@@ -145,4 +243,41 @@ button:hover {
 
 .source-links a:hover {
     color: #80643d;
+}
+
+/* ========================================
+   MOBILE ADJUSTMENTS
+======================================== */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 45px 15px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    main {
+        margin: 25px auto;
+        padding: 15px;
+    }
+
+    #timelineEvents {
+        height: 1000px;
+        padding: 0 30px;
+    }
+
+    .event-card {
+        flex-basis: 210px;
+    }
+
+    .event-button {
+        width: 185px;
+    }
+
+    .event-details {
+        width: 200px;
+    }
 }
