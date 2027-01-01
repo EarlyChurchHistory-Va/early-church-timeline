@@ -129,7 +129,7 @@ fetch("./events.json")
         timelineContainer.style.width =
             timelineWidth + "px";
 
-        timelineContainer.style.height = "1000px";
+        timelineContainer.style.height = "1300px";
 
         timelineContainer.style.position = "relative";
         timelineContainer.style.display = "block";
