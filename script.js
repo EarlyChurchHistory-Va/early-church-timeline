@@ -129,14 +129,48 @@ fetch("./events.json")
         timelineContainer.style.width =
             timelineWidth + "px";
 
-        timelineContainer.style.height = "2500px";
-
         timelineContainer.style.position = "relative";
-        timelineContainer.style.display = "block";
+timelineContainer.style.display = "block";
 
-        // Calculate positions and vertical lanes.
+// Calculate positions and vertical lanes.
 
-        const positionedEvents = assignLanes(events);
+const positionedEvents = assignLanes(events);
+
+// Calculate the vertical space needed above and below the timeline.
+
+const verticalSpacing = 180;
+const verticalPadding = 160;
+
+const maxAboveLane = Math.max(
+    0,
+    ...positionedEvents
+        .filter(item => item.side === "above")
+        .map(item => item.lane)
+);
+
+const maxBelowLane = Math.max(
+    0,
+    ...positionedEvents
+        .filter(item => item.side === "below")
+        .map(item => item.lane)
+);
+
+// Position the timeline line based on the highest event card.
+
+const timelineLineY =
+    verticalPadding + (maxAboveLane * verticalSpacing) + 160;
+
+// Calculate the total height needed.
+
+const timelineHeight =
+    timelineLineY + (maxBelowLane * verticalSpacing) + 200;
+
+timelineContainer.style.height = timelineHeight + "px";
+
+timelineContainer.style.setProperty(
+    "--timeline-line-y",
+    timelineLineY + "px"
+);
 
         positionedEvents.forEach(function(item) {
 
@@ -152,7 +186,7 @@ fetch("./events.json")
             eventCard.style.left =
                 (item.position - 120) + "px";
 
-            eventCard.style.top = "50%";
+            eventCard.style.top = timelineLineY + "px";
 
             eventCard.style.setProperty(
                 "--lane",
