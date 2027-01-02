@@ -192,7 +192,12 @@ timelineContainer.style.setProperty(
             eventCard.dataset.lane = item.lane;
 
             eventCard.style.left =
-                (item.position - 120 + item.horizontalOffset) + "px";   
+                (item.position - 120) + "px";
+
+            eventCard.style.setProperty(
+                "--card-offset",
+                item.horizontalOffset + "px"
+            );  
 
             eventCard.style.top = timelineLineY + "px";
 

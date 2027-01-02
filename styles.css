@@ -113,7 +113,7 @@ main {
 
 .event-button {
     position: absolute;
-    left: 50%;
+    left:calc(50% + var(--card-offset, 0px));
     width: 210px;
     transform: translateX(-50%);
     padding: 14px;
