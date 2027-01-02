@@ -2,6 +2,9 @@
     {
         "date": "c. AD 33",
         "title": "The Great Commission",
+        "layout": {
+            "horizontalOffset": 100
+        },
         "description": "Following his Resurrection, Jesus commissions his Apostles to make disciples of all nations, baptizing them and teaching them to observe everything he commanded.",
         "source": "Matthew 28:16–20; Acts 1:1–8",
         "significance": "The mission of the Church is entrusted directly to the Apostles by Christ. This provides the starting point for the Church's apostolic identity.",

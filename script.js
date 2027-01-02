@@ -93,8 +93,16 @@ function assignLanes(events) {
             event: event,
             year: year,
             position: position,
-            side: side,
-            lane: lane
+
+            // Use manual settings when provided.
+            // Otherwise, use the automatic settings.
+
+            side: event.layout?.side || side,
+
+            lane: event.layout?.lane ?? lane,
+
+            horizontalOffset:
+                event.layout?.horizontalOffset ?? 0
         };
     });
 }
@@ -184,7 +192,7 @@ timelineContainer.style.setProperty(
             eventCard.dataset.lane = item.lane;
 
             eventCard.style.left =
-                (item.position - 120) + "px";
+                (item.position - 120 + item.horizontalOffset) + "px";   
 
             eventCard.style.top = timelineLineY + "px";
 
